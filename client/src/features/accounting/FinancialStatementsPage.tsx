@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckCircle2, Download, Printer } from 'lucide-react';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { Tabs } from '@/components/ui/Tabs';
 import { useAppState } from '@/context/AppStateContext';
@@ -110,7 +111,7 @@ export function FinancialStatementsPage() {
     <div className="space-y-6">
       <PageHeader
         title="Financial Statements"
-        description={`${activeBusiness.name} · Linked double-entry statements (Demo Data)`}
+        description={`${activeBusiness.name} · Linked double-entry statutory reports`}
         badge="Module A — Accounting"
         actions={
           <>
@@ -139,6 +140,22 @@ export function FinancialStatementsPage() {
             </Button>
           </>
         }
+      />
+
+      <PageHelpDrawer
+        title="Financial Statements & Export"
+        purpose="Automated generation of accrual Profit & Loss, Balance Sheet, and Operating Cash Flow statements with CSV export."
+        metrics={[
+          { name: 'Accrual Net Profit', desc: 'Operating revenue less operating expenses recognized in the period.' },
+          { name: 'Balance Sheet Balance', desc: 'Fundamental accounting equation: Total Assets = Total Liabilities + Total Equity.' },
+          { name: 'Operating Cash Flow', desc: 'Actual liquidity produced; reconciles accrual profit with working capital changes.' },
+        ]}
+        steps={[
+          'Toggle between Profit & Loss, Balance Sheet, and Cash Flow statements.',
+          'Change time periods between full FY 2026-27, Q2, and monthly slices.',
+          'Click Export CSV to download statement lines for offline review.',
+        ]}
+        limitations="Generated dynamically from verified general ledger accounts; reconciles accrual profit with cash flows."
       />
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

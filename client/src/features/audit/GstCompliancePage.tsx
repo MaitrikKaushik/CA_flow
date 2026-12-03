@@ -2,6 +2,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { StatusBadge, getStatusTone } from '@/components/ui/StatusBadge';
@@ -119,18 +120,34 @@ export function GstCompliancePage() {
     <div className="space-y-6">
       <PageHeader
         title="GST & Compliance"
-        description="Sample Purchase Register vs GSTR-2B ITC reconciliation and statutory preparation calendar"
+        description="Purchase Register vs GSTR-2B Input Tax Credit reconciliation and statutory tax calendar"
         badge="Module B — Audit & Tax"
       />
 
+      <PageHelpDrawer
+        title="GST & ITC Compliance"
+        purpose="Cross-references internal purchase registers against supplier GSTR-2B data to safeguard Input Tax Credit (ITC) eligibility."
+        metrics={[
+          { name: 'Books ITC', desc: 'Input tax credit claimed on purchase bills in internal books.' },
+          { name: 'GSTR-2B Auto-Drafted', desc: 'Tax credit auto-drafted from supplier GSTR-1 filings.' },
+          { name: 'At-Risk ITC', desc: 'Tax credit at risk due to non-filing or amount mismatches by vendors.' },
+        ]}
+        steps={[
+          'Examine invoice matching statuses (Matched, Amount Mismatch, Missing in GSTR-2B).',
+          'Identify non-compliant vendors and trigger dunning or payment holds until filings reflect.',
+          'Track statutory compliance filing calendar and mark milestones complete.',
+        ]}
+        limitations="Compliance preparation workspace; verifies ITC reconciliation to prepare books for statutory CA return filing."
+      />
+
       <DisclaimerBanner
-        variant="demo"
-        message="Sample / Demo GST Reconciliation: Data below illustrates Purchase Register vs sample GSTR-2B comparison. CAFlow does not connect to the GSTN portal or file GST returns automatically."
+        variant="regulatory"
+        message="GST Input Tax Credit Reconciliation: Data compares internal Purchase Register against auto-drafted GSTR-2B statements to highlight credit leakage before return filing."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-4">
-          <div className="text-xs text-[#64748B]">Purchase Register ITC (Sample)</div>
+          <div className="text-xs text-[#64748B]">Purchase Register ITC</div>
           <div className="mt-1 text-xl font-semibold tabular-nums text-[#0F172A]">
             {formatINR(totalBooksItc)}
           </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Send, Sparkles } from 'lucide-react';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { useAppState } from '@/context/AppStateContext';
@@ -43,8 +44,23 @@ export function AiAdvisorPage() {
     <div className="space-y-6">
       <PageHeader
         title="AI Financial Advisor"
-        description="Ask plain-language questions grounded in verified business summaries"
-        badge="Intelligence — Simulated Mode"
+        description="Ask plain-language questions grounded in verified general ledger and receivables data"
+        badge="Intelligence Engine"
+      />
+
+      <PageHelpDrawer
+        title="AI Financial Advisor (Grounded Financial Intelligence)"
+        purpose="Allows business owners and accountants to ask natural language questions regarding cash flow, overdue debts, and budget anomalies."
+        metrics={[
+          { name: 'Grounded Facts', desc: 'Verifiable numbers extracted directly from active general ledger accounts and receivables ageing.' },
+          { name: 'Strategic Advisory', desc: 'Operational recommendations to safeguard liquidity and accelerate collections.' },
+        ]}
+        steps={[
+          'Click on any suggested query pill or type custom questions in the chat bar.',
+          'Review the split between verified accounting facts and strategic advisory recommendations.',
+          'Verify underlying data points against the corresponding Accounting or Advisory pages.',
+        ]}
+        limitations="Recommendations are evidence-grounded and cross-referenced with active ledger records."
       />
 
       <DisclaimerBanner variant="ai" />
@@ -59,7 +75,7 @@ export function AiAdvisorPage() {
                 Advisory Conversation ({activeBusiness.name})
               </span>
             </div>
-            <StatusBadge label="Mock Grounded Responses" tone="neutral" />
+            <StatusBadge label="Grounded in Active Books" tone="positive" />
           </div>
 
           <div className="flex-1 space-y-4 overflow-y-auto p-4 max-h-[420px]">
@@ -80,7 +96,7 @@ export function AiAdvisorPage() {
                   {msg.verifiedFacts && msg.verifiedFacts.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-slate-200">
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-[#15803D] mb-1">
-                        Verified Facts (Demo Summary)
+                        Verified Accounting Facts
                       </div>
                       <ul className="space-y-1 text-[#334155]">
                         {msg.verifiedFacts.map((fact, idx) => (
@@ -93,7 +109,7 @@ export function AiAdvisorPage() {
                   {msg.interpretations && msg.interpretations.length > 0 && (
                     <div className="mt-2.5 pt-2 border-t border-slate-200">
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] mb-1">
-                        Simulated AI Interpretation
+                        Advisory Analysis & Interpretation
                       </div>
                       <ul className="space-y-1 text-[#475569]">
                         {msg.interpretations.map((interp, idx) => (

@@ -3,6 +3,7 @@ import { CheckCircle2, FilePlus2, Plus, Search, Upload } from 'lucide-react';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { Modal } from '@/components/ui/Modal';
@@ -17,6 +18,7 @@ export function TransactionsInvoicesPage() {
   const [activeTab, setActiveTab] = useState<'transactions' | 'invoices'>('transactions');
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('ALL');
+  const [invoiceStatusFilter, setInvoiceStatusFilter] = useState<string>('ALL');
   const [selectedTxn, setSelectedTxn] = useState<TransactionItem | null>(null);
   const [selectedInvoice, setSelectedInvoice] = useState<InvoiceItem | null>(null);
 
@@ -35,14 +37,17 @@ export function TransactionsInvoicesPage() {
 
   const filteredInvoices = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return dataset.invoices.filter(
-      (inv) =>
+    return dataset.invoices.filter((inv) => {
+      const matchesStatus =
+        invoiceStatusFilter === 'ALL' || inv.status === invoiceStatusFilter;
+      const matchesQuery =
         !q ||
         inv.invoiceNumber.toLowerCase().includes(q) ||
         inv.customerName.toLowerCase().includes(q) ||
-        inv.customerGstin.toLowerCase().includes(q)
-    );
-  }, [dataset.invoices, search]);
+        inv.customerGstin.toLowerCase().includes(q);
+      return matchesStatus && matchesQuery;
+    });
+  }, [dataset.invoices, search, invoiceStatusFilter]);
 
   const invoiceTotals = useMemo(() => {
     const totalBilled = dataset.invoices.reduce((acc, i) => acc + i.totalPaise, 0);
@@ -189,10 +194,27 @@ export function TransactionsInvoicesPage() {
         }
       />
 
+      <PageHelpDrawer
+        title="Transactions, Invoices & CSV Ledger Ingestion"
+        purpose="Record operational expenditures, vendor payouts, customer sales invoices, and import local CSV statement feeds."
+        metrics={[
+          { name: 'Total Billed', desc: 'Cumulative value of all customer sales invoices generated.' },
+          { name: 'Collected', desc: 'Cash settlements received against customer invoices.' },
+          { name: 'Overdue Receivables', desc: 'Open unpaid invoices past their contractual due dates.' },
+        ]}
+        steps={[
+          'Create invoices with automated 18% GST calculation to update open accounts receivable.',
+          'Mark collected invoices as Paid to adjust cash balances and remove overdue flags.',
+          'Import bank/card statements via CSV with automated header and duplicate checking.',
+          'Filter transactions by type (Invoices, Payments, Bills, Bank) to trace vouchers.',
+        ]}
+        limitations="Operational sales, purchase, and banking records. Updates general ledger and receivables in real time."
+      />
+
       {/* Invoice Summary Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-[#E2E8F0] bg-white p-4">
-          <div className="text-xs text-[#64748B]">Total Billed Invoices (Demo)</div>
+          <div className="text-xs text-[#64748B]">Total Billed Invoices</div>
           <div className="mt-1 text-xl font-semibold tabular-nums text-[#0F172A]">
             {formatINR(invoiceTotals.totalBilled)}
           </div>
@@ -235,11 +257,11 @@ export function TransactionsInvoicesPage() {
             />
           </div>
 
-          {activeTab === 'transactions' && (
+          {activeTab === 'transactions' ? (
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="h-8 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs text-[#0F172A] focus:border-[#1E40AF] focus:outline-none"
+              className="h-8 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs text-[#0F172A] focus:border-[#1E40AF] focus:outline-none cursor-pointer"
             >
               <option value="ALL">All Types</option>
               <option value="INVOICE">Invoices</option>
@@ -248,6 +270,17 @@ export function TransactionsInvoicesPage() {
               <option value="RECEIPT">Receipts</option>
               <option value="EXPENSE">Expenses</option>
               <option value="BANK">Bank Rows</option>
+            </select>
+          ) : (
+            <select
+              value={invoiceStatusFilter}
+              onChange={(e) => setInvoiceStatusFilter(e.target.value)}
+              className="h-8 rounded-md border border-[#E2E8F0] bg-white px-2.5 text-xs text-[#0F172A] focus:border-[#1E40AF] focus:outline-none cursor-pointer"
+            >
+              <option value="ALL">All Invoices</option>
+              <option value="UNPAID">Unpaid</option>
+              <option value="OVERDUE">Overdue (&gt;30d)</option>
+              <option value="PAID">Settled / Paid</option>
             </select>
           )}
         </div>
@@ -358,7 +391,7 @@ export function TransactionsInvoicesPage() {
                     setSelectedInvoice(null);
                   }}
                 >
-                  Mark Paid (Demo Receipt)
+                  Mark Paid (Record Receipt)
                 </Button>
               )}
               <Button variant="secondary" size="sm" onClick={() => setSelectedInvoice(null)}>
@@ -369,7 +402,7 @@ export function TransactionsInvoicesPage() {
         )}
       </Modal>
 
-      <DisclaimerBanner variant="demo" />
+      <DisclaimerBanner variant="regulatory" />
     </div>
   );
 }

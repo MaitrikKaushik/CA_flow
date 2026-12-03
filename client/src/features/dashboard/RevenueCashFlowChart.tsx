@@ -35,7 +35,7 @@ export function RevenueCashFlowChart({ data }: RevenueCashFlowChartProps) {
   return (
     <ChartContainer
       title="Revenue, Expenses & Operating Cash Flow"
-      subtitle="Monthly accrual performance vs net operating cash movement (Demo Data)"
+      subtitle="Monthly accrual performance vs net operating cash movement"
       heightClass="h-[310px]"
       actions={
         <Tabs
@@ -86,24 +86,24 @@ export function RevenueCashFlowChart({ data }: RevenueCashFlowChartProps) {
           <Bar
             dataKey="revenue"
             name="Revenue"
-            fill="#1E40AF"
+            fill="#17324F"
             radius={[4, 4, 0, 0]}
-            barSize={24}
+            barSize={22}
           />
           <Bar
             dataKey="expenses"
             name="Expenses"
-            fill="#94A3B8"
+            fill="#DCE8F2"
             radius={[4, 4, 0, 0]}
-            barSize={24}
+            barSize={22}
           />
           <Line
             type="monotone"
             dataKey="cashFlow"
             name="Operating Cash Flow"
-            stroke="#D97706"
+            stroke="#178F86"
             strokeWidth={2.5}
-            dot={{ r: 4, fill: '#D97706', strokeWidth: 2, stroke: '#FFFFFF' }}
+            dot={{ r: 4, fill: '#178F86', strokeWidth: 2, stroke: '#FFFFFF' }}
             activeDot={{ r: 6 }}
           />
         </ComposedChart>

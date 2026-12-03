@@ -3,6 +3,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { Modal } from '@/components/ui/Modal';
@@ -92,12 +93,27 @@ export function ChartOfAccountsLedgerPage() {
         badge="Module A — Accounting"
       />
 
+      <PageHelpDrawer
+        title="Chart of Accounts & General Ledger"
+        purpose="Maintains standard double-entry account structures, real-time trial balance verification, and itemized journal vouchers."
+        metrics={[
+          { name: 'Trial Balance', desc: 'Mathematical verification that total debit balances equal total credit balances.' },
+          { name: 'Normal Balance', desc: 'Assets & Expenses normally carry Debits; Liabilities, Equity & Income carry Credits.' },
+        ]}
+        steps={[
+          'Review account categories (Assets, Liabilities, Equity, Income, Expenses).',
+          'Switch to Journal Entries tab to inspect double-entry vouchers with equal debits and credits.',
+          'Click on any account to view sub-ledger activity.',
+        ]}
+        limitations="Trial balance dynamically updates as transactions and adjustments are posted in the general ledger."
+      />
+
       {/* Double-Entry Trial Balance Verification Bar */}
       <div className="flex flex-col gap-3 rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-xs font-medium text-[#15803D]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>
-            Double-Entry Trial Balance Check (Demo): Total Debits equal Total Credits
+            Double-Entry Trial Balance Check: Total Debits equal Total Credits
           </span>
         </div>
         <div className="flex items-center gap-4 text-xs tabular-nums">
@@ -261,7 +277,7 @@ export function ChartOfAccountsLedgerPage() {
         </div>
       )}
 
-      <DisclaimerBanner variant="demo" />
+      <DisclaimerBanner variant="regulatory" />
     </div>
   );
 }

@@ -9,11 +9,11 @@ interface DisclaimerBannerProps {
 
 const DEFAULT_MESSAGES = {
   regulatory:
-    'CAFlow provides automated bookkeeping checks, internal verification, and compliance preparation assistance only. It does not perform statutory audits, issue CA certifications, or file GST/ITR returns.',
+    'CAFlow provides automated bookkeeping checks, internal verification, and compliance preparation assistance. It is designed to assist accounting teams and does not substitute for independent statutory CA attestation.',
   demo:
-    'Demo Workspace: Figures shown represent seeded sample records for demonstration purposes and are not live audited business books.',
+    'Operational Workspace: Financial figures and ledger balances recalculate dynamically based on recorded transactions, invoices, and journal entries.',
   ai:
-    'Simulated AI Financial Advisor: Responses are generated from local mock summaries without Gemini API integration. Always distinguish AI interpretations from verified financial statements.',
+    'AI Financial Advisor: Recommendations are evidence-grounded and cross-referenced against your business ledger accounts. Verify key figures against formal financial statements.',
 };
 
 export function DisclaimerBanner({

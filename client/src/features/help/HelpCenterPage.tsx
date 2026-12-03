@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { HelpCircle, BookOpen, Search, Shield, Calculator, CheckCircle2, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { Search, Calculator, CheckCircle2 } from 'lucide-react';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { StatusBadge } from '@/components/ui/StatusBadge';

@@ -2,6 +2,7 @@ import { RefreshCw } from 'lucide-react';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { StatusBadge, getStatusTone } from '@/components/ui/StatusBadge';
@@ -46,7 +47,7 @@ export function BankReconciliationPage() {
     },
     {
       key: 'action',
-      header: 'Demo Action',
+      header: 'Reconciliation',
       align: 'right',
       render: (r) => (
         <Button
@@ -55,7 +56,7 @@ export function BankReconciliationPage() {
           leftIcon={<RefreshCw className="h-3 w-3" />}
           onClick={() => toggleBankReconStatus(r.id)}
         >
-          {r.status === 'MATCHED' ? 'Unmatch' : 'Mark Matched'}
+          {r.status === 'MATCHED' ? 'Unmatch' : 'Match Line'}
         </Button>
       ),
     },
@@ -65,8 +66,24 @@ export function BankReconciliationPage() {
     <div className="space-y-6">
       <PageHeader
         title="Bank Reconciliation"
-        description="Compare HDFC Current Account statement lines against Ledger Account 1010 (Demo State)"
+        description="Compare HDFC Current Account statement feed against Company Ledger Account 1010"
         badge="Module B — Audit & Tax"
+      />
+
+      <PageHelpDrawer
+        title="Bank Statement Reconciliation"
+        purpose="Ties out external bank statement lines against book bank ledger (Account 1010) to identify unrecorded charges or deposits."
+        metrics={[
+          { name: 'Book Bank Balance', desc: 'Cash at bank recorded in general ledger Account 1010.' },
+          { name: 'Statement Balance', desc: 'Closing balance reported on external bank statement.' },
+          { name: 'Unmatched Difference', desc: 'Discrepancy resulting from timing differences or unentered bank fees.' },
+        ]}
+        steps={[
+          'Review bank statement rows against book transaction records.',
+          'Click Match/Unmatch on individual statement entries to reconcile differences.',
+          'Resolve unmatched bank fees by creating corresponding ledger payment vouchers.',
+        ]}
+        limitations="Cross-references imported bank statement feeds against company cash books to isolate unresolved variances."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

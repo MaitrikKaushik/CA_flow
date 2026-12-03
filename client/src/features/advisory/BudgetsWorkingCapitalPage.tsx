@@ -12,6 +12,7 @@ import { ChartContainer } from '@/components/shared/ChartContainer';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { DataTable, type DataTableColumn } from '@/components/ui/DataTable';
 import { StatusBadge, getStatusTone } from '@/components/ui/StatusBadge';
 import { useAppState } from '@/context/AppStateContext';
@@ -97,8 +98,24 @@ export function BudgetsWorkingCapitalPage() {
     <div className="space-y-6">
       <PageHeader
         title="Budgets & Working Capital"
-        description="Monthly expense budget variance, receivables/payables ageing, and liquidity metrics (Demo Data)"
+        description="Departmental expense variances, receivables/payables ageing, and cash cycle metrics"
         badge="Module C — Advisory"
+      />
+
+      <PageHelpDrawer
+        title="Budgets & Working Capital Engine"
+        purpose="Tracks departmental budget variances, evaluates working capital liquidity, and analyzes receivables/payables ageing cycles."
+        metrics={[
+          { name: 'Net Working Capital', desc: 'Current Assets minus Current Liabilities.' },
+          { name: 'DSO (Days Sales Outstanding)', desc: 'Average days to collect customer invoice payments (Benchmark: ≤ 35 days).' },
+          { name: 'DPO (Days Payable Outstanding)', desc: 'Average days taken to settle vendor bills.' },
+        ]}
+        steps={[
+          'Monitor expense category budget utilization to catch cost overruns (e.g., Freight & Logistics).',
+          'Review receivables ageing buckets to prioritize collection follow-ups on debts >60 days.',
+          'Compare DSO against DPO to ensure collection cycle is faster than payment obligations.',
+        ]}
+        limitations="Working capital metrics are calculated from active ledger balances and open customer invoices."
       />
 
       {/* Working Capital KPI Strip */}
@@ -202,7 +219,7 @@ export function BudgetsWorkingCapitalPage() {
         />
       </section>
 
-      <DisclaimerBanner variant="demo" />
+      <DisclaimerBanner variant="regulatory" />
     </div>
   );
 }

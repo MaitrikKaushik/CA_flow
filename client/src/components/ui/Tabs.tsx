@@ -34,8 +34,8 @@ export function Tabs({
               className={cn(
                 'relative py-2.5 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer flex items-center gap-2',
                 active
-                  ? 'text-[#1E40AF] border-b-2 border-[#1E40AF] -mb-px'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'text-[#17324F] border-b-2 border-[#17324F] -mb-px'
+                  : 'text-[#64748B] hover:text-[#17324F]'
               )}
             >
               <span>{tab.label}</span>
@@ -43,7 +43,7 @@ export function Tabs({
                 <span
                   className={cn(
                     'rounded-full px-1.5 py-0.5 text-[11px] font-medium tabular-nums',
-                    active ? 'bg-blue-50 text-[#1E40AF]' : 'bg-slate-100 text-slate-600'
+                    active ? 'bg-[#DCE8F2] text-[#17324F]' : 'bg-slate-100 text-slate-600'
                   )}
                 >
                   {tab.count}

@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, FileText } from 'lucide-react';
 import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Button } from '@/components/ui/Button';
 import { FormField, inputBaseClasses } from '@/components/ui/FormField';
 import { Modal } from '@/components/ui/Modal';
@@ -41,6 +42,22 @@ export function AuditExceptionsPage() {
         title="Audit & Exceptions"
         description="Automated internal verification checks for duplicate payments, anomalies, and control gaps"
         badge="Module B — Audit & Tax"
+      />
+
+      <PageHelpDrawer
+        title="Audit & Exceptions Engine"
+        purpose="Screens financial vouchers for duplicate payouts, split transactions below authorization thresholds, and vendor anomalies."
+        metrics={[
+          { name: 'Open Exceptions', desc: 'Flagged control risks requiring investigation or justification.' },
+          { name: 'Flagged Exposure', desc: 'Total cumulative rupee value at risk across unresolved exceptions.' },
+          { name: 'Status Workflow', desc: 'OPEN → UNDER_REVIEW → RESOLVED or DISMISSED with immutable audit notes.' },
+        ]}
+        steps={[
+          'Filter exceptions by severity (Critical, High, Medium, Low).',
+          'Click on an exception to review the 5-part explainable analysis (what happened, why it matters, recommended action).',
+          'Input audit evidence note and update status to Resolved or Dismissed.',
+        ]}
+        limitations="Internal control screening engine; software checks do not constitute statutory audit certification or CA attestation."
       />
 
       <DisclaimerBanner variant="regulatory" />

@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react';
-import { History } from 'lucide-react';
+import { Download, History } from 'lucide-react';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
+import { Button } from '@/components/ui/Button';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Tabs } from '@/components/ui/Tabs';
 import { useAppState } from '@/context/AppStateContext';
 import { formatDateTimeIN } from '@/utils/formatters';
+import { exportToCSV } from '@/utils/csvExport';
 
 export function AuditTrailPage() {
   const { dataset } = useAppState();
@@ -19,12 +22,51 @@ export function AuditTrailPage() {
     [dataset.auditTrail, moduleFilter]
   );
 
+  const handleExportCsv = () => {
+    exportToCSV(
+      'CAFlow_Audit_Trail',
+      events.map((ev) => ({
+        Timestamp: formatDateTimeIN(ev.timestamp),
+        Actor: ev.user,
+        Role: ev.role,
+        Action: ev.action,
+        Module: ev.module,
+        RelatedRecord: ev.relatedRecord,
+        Details: ev.details,
+      }))
+    );
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Audit Trail"
         description="Chronological activity timeline across ledger postings, exception reviews, and user actions"
         badge="Module B — Audit & Tax"
+        actions={
+          <Button
+            variant="secondary"
+            leftIcon={<Download className="h-4 w-4" />}
+            onClick={handleExportCsv}
+          >
+            Export Log (CSV)
+          </Button>
+        }
+      />
+
+      <PageHelpDrawer
+        title="Immutable Audit Trail & Activity Log"
+        purpose="Maintains an append-only, tamper-evident chronological timeline of all user and system modifications across ledger entries and audit resolutions."
+        metrics={[
+          { name: 'Timestamp & User Persona', desc: 'Tracks who performed each action (Owner, Accountant, Reviewer) with exact UTC/IST timestamps.' },
+          { name: 'Module Categorization', desc: 'Separates Accounting postings, Audit reviews, and System configuration changes.' },
+        ]}
+        steps={[
+          'Filter the event log by module category (Accounting, Audit & Recon, System).',
+          'Inspect the related record ID and audit justification note for each action.',
+          'Verify that manual invoice, transaction, or bank matching actions appear in real-time.',
+        ]}
+        limitations="Persists append-only chronological log of all bookkeeping, exception reviews, and system modifications."
       />
 
       <Tabs

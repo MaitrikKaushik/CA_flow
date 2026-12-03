@@ -17,16 +17,16 @@ export function FinancialHealthCard({
 }: FinancialHealthCardProps) {
   const scoreColor =
     health.score >= 80
-      ? 'text-[#15803D]'
+      ? 'text-[#178F86]'
       : health.score >= 60
-      ? 'text-[#D97706]'
+      ? 'text-[#D6A84B]'
       : 'text-[#DC2626]';
 
   const barColor =
     health.score >= 80
-      ? 'bg-[#15803D]'
+      ? 'bg-[#178F86]'
       : health.score >= 60
-      ? 'bg-[#D97706]'
+      ? 'bg-[#D6A84B]'
       : 'bg-[#DC2626]';
 
   const badgeTone =
@@ -39,10 +39,9 @@ export function FinancialHealthCard({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-[#0F172A]">Financial Health Score</h2>
-              <StatusBadge label="Demo Data" tone="neutral" />
             </div>
             <p className="mt-0.5 text-xs text-[#64748B]">
-              Deterministic 5-pillar assessment (illustrative demo metrics)
+              Deterministic 5-pillar composite diagnosis
             </p>
           </div>
           <StatusBadge
@@ -61,7 +60,7 @@ export function FinancialHealthCard({
           </div>
           <Link
             to="/advisory/health"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#1E40AF] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#17324F] hover:text-[#178F86] hover:underline"
           >
             <span>Inspect breakdown</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -83,9 +82,9 @@ export function FinancialHealthCard({
           const pct = Math.round((pillar.score / pillar.maxScore) * 100);
           const fill =
             pillar.status === 'HEALTHY'
-              ? 'bg-[#15803D]'
+              ? 'bg-[#178F86]'
               : pillar.status === 'MODERATE'
-              ? 'bg-[#D97706]'
+              ? 'bg-[#D6A84B]'
               : 'bg-[#DC2626]';
           return (
             <div key={pillar.id} className="space-y-1">

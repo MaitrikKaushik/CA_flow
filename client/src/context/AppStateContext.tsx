@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
   DEMO_BUSINESSES,
   DEMO_ROLE_PERSONAS,
@@ -20,6 +20,9 @@ import type {
   TransactionItem,
   UserRole,
 } from '@/types/caflow';
+import { AuthService } from '@/services/authService';
+import { TransactionService } from '@/services/transactionService';
+import { InvoiceService } from '@/services/invoiceService';
 
 export type QuickActionModalType = 'add-transaction' | 'create-invoice' | 'import-csv' | null;
 
@@ -54,6 +57,8 @@ interface AppStateContextValue {
   toggleBankReconStatus: (id: string) => void;
   toggleComplianceStatus: (id: string) => void;
   resetDemoState: () => void;
+  backendConnected: boolean;
+  loadingBackend: boolean;
 }
 
 const AppStateContext = createContext<AppStateContextValue | null>(null);
@@ -74,11 +79,40 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [notificationsOpen, setNotificationsOpen] = useState<boolean>(false);
   const [quickActionModal, setQuickActionModal] = useState<QuickActionModalType>(null);
+  const [backendConnected, setBackendConnected] = useState<boolean>(false);
+  const [loadingBackend, setLoadingBackend] = useState<boolean>(false);
 
   const [datasetsByBiz, setDatasetsByBiz] = useState<Record<string, BusinessDemoDataset>>(() => ({
     'biz-sharma-mfg': cloneDataset(SHARMA_DEMO_DATASET),
     'biz-nanda-retail': cloneDataset(NANDA_DEMO_DATASET),
   }));
+
+  // Automatic connection to backend on startup
+  useEffect(() => {
+    let isMounted = true;
+    async function initBackend() {
+      try {
+        setLoadingBackend(true);
+        // Attempt login with demo credentials
+        const loginRes = await AuthService.login('rajesh@sharmamfg.com', 'Password123!');
+        if (!isMounted) return;
+        if (loginRes.token) {
+          setBackendConnected(true);
+          console.info('[CAFlow] Successfully connected to live backend server.');
+        }
+      } catch {
+        if (!isMounted) return;
+        setBackendConnected(false);
+        console.warn('[CAFlow] Live backend unreachable, operating in resilient offline/demo mode.');
+      } finally {
+        if (isMounted) setLoadingBackend(false);
+      }
+    }
+    initBackend();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const activeBusiness = useMemo(
     () => businesses.find((b) => b.id === activeBusinessId) ?? businesses[0],
@@ -180,6 +214,23 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       created.reference,
       `${txn.party} — ${txn.description}`
     );
+
+    // If connected to backend, dispatch asynchronously to backend API
+    if (backendConnected) {
+      TransactionService.create(activeBusiness.id, {
+        date: txn.date,
+        reference: txn.reference,
+        party: txn.party,
+        description: txn.description,
+        category: txn.category,
+        type: txn.type,
+        amountPaise: txn.amountPaise,
+        status: txn.status,
+      }).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn('[CAFlow Backend Sync] Transaction create sync deferred:', msg);
+      });
+    }
   };
 
   const addInvoice = (inv: Omit<InvoiceItem, 'id' | 'daysOverdue' | 'paidPaise' | 'status'>) => {
@@ -221,6 +272,22 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       inv.invoiceNumber,
       `Billed ${inv.customerName}`
     );
+
+    // If connected to backend, dispatch invoice creation
+    if (backendConnected) {
+      InvoiceService.create(activeBusiness.id, {
+        invoiceNumber: inv.invoiceNumber,
+        customerName: inv.customerName,
+        issueDate: inv.issueDate,
+        dueDate: inv.dueDate,
+        taxablePaise: inv.taxablePaise,
+        gstPaise: inv.gstPaise,
+        totalPaise: inv.totalPaise,
+      }).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn('[CAFlow Backend Sync] Invoice create sync deferred:', msg);
+      });
+    }
   };
 
   const markInvoicePaid = (invoiceId: string) => {
@@ -265,6 +332,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       targetInv.invoiceNumber,
       `Collected from ${targetInv.customerName}`
     );
+
+    // If connected to backend, dispatch payment record
+    if (backendConnected) {
+      InvoiceService.recordPayment(activeBusiness.id, invoiceId, {
+        amountPaise: outstandingPaise,
+      }).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn('[CAFlow Backend Sync] Record payment sync deferred:', msg);
+      });
+    }
   };
 
   const updateExceptionStatus = (
@@ -384,6 +461,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         toggleBankReconStatus,
         toggleComplianceStatus,
         resetDemoState,
+        backendConnected,
+        loadingBackend,
       }}
     >
       {children}

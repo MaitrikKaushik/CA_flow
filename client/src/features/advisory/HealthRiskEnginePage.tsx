@@ -4,6 +4,7 @@ import { CurrencyDisplay } from '@/components/shared/CurrencyDisplay';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { FinancialHealthCard } from '@/components/shared/FinancialHealthCard';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { StatusBadge, getStatusTone } from '@/components/ui/StatusBadge';
 import { useAppState } from '@/context/AppStateContext';
 
@@ -13,12 +14,31 @@ export function HealthRiskEnginePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Health & Risk Engine"
-        description="Transparent 5-pillar scoring and 5-part explainable risk diagnostics across Accounting, Audit, and Advisory"
-        badge="Module C — Advisory"
+        title="Financial Intelligence & Risk Engine"
+        description="Unified 5-pillar diagnosis, quantified financial exposure, and verified root-cause action plans"
+        badge="Flagship Feature — Financial Intelligence"
       />
 
-      <DisclaimerBanner variant="demo" />
+      <PageHelpDrawer
+        title="5-Pillar Health & Risk Engine"
+        purpose="Computes an explainable 0-100 Financial Health Score and generates 5-part root cause diagnostics linking deductions to verified accounting records."
+        metrics={[
+          { name: 'Composite Health Score', desc: 'Weighted sum across Cash Flow (25), Profitability (20), Receivables (20), Compliance (20), and Budgets (15).' },
+          { name: 'Risk Classifications', desc: 'Low Risk (≥80), Moderate Risk (60-79), Elevated Risk (40-59), Critical Risk (<40).' },
+          { name: '5-Part Diagnosis', desc: '1. What happened, 2. What is wrong, 3. Why it matters, 4. What could happen next, 5. What to do.' },
+        ]}
+        steps={[
+          'Inspect the 5 pillar scores to see which areas fall into Moderate or At Risk.',
+          'Review the itemized risk findings and quantify financial exposure.',
+          'Click on recommended action steps to navigate directly to the relevant resolution queue.',
+        ]}
+        limitations="Health scores and risk diagnostics update deterministically based on real ledger balances and verified exception states."
+      />
+
+      <DisclaimerBanner
+        variant="regulatory"
+        message="CAFlow Financial Intelligence: Deterministic multi-module diagnosis combining general ledger balances, unpaid customer invoices, bank statement lines, and GST reconciliations."
+      />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <div className="xl:col-span-5">

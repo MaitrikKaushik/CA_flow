@@ -13,20 +13,20 @@ interface StatusBadgeProps {
 
 const toneClasses: Record<BadgeTone, string> = {
   neutral: 'bg-slate-100 text-slate-700 border-slate-200',
-  brand: 'bg-blue-50 text-[#1E40AF] border-blue-200',
-  positive: 'bg-emerald-50 text-[#15803D] border-emerald-200',
-  warning: 'bg-amber-50 text-[#D97706] border-amber-200',
+  brand: 'bg-[#DCE8F2] text-[#17324F] border-[#C3D8E8]',
+  positive: 'bg-[#E7F6F5] text-[#178F86] border-[#B5E7E3]',
+  warning: 'bg-[#FBF6EB] text-[#B88728] border-[#F1E0B8]',
   critical: 'bg-red-50 text-[#DC2626] border-red-200',
-  info: 'bg-sky-50 text-sky-700 border-sky-200',
+  info: 'bg-[#DCE8F2] text-[#17324F] border-[#C3D8E8]',
 };
 
 const dotClasses: Record<BadgeTone, string> = {
   neutral: 'bg-slate-500',
-  brand: 'bg-[#1E40AF]',
-  positive: 'bg-[#15803D]',
-  warning: 'bg-[#D97706]',
+  brand: 'bg-[#17324F]',
+  positive: 'bg-[#178F86]',
+  warning: 'bg-[#D6A84B]',
   critical: 'bg-[#DC2626]',
-  info: 'bg-sky-600',
+  info: 'bg-[#17324F]',
 };
 
 export function StatusBadge({

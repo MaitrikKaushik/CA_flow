@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { HelpCircle, Info, X } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { HelpCircle, Info } from 'lucide-react';
 import { cn } from '@/utils/formatters';
 
 interface HelpTooltipProps {

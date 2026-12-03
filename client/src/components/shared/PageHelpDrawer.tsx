@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, HelpCircle, Info } from 'lucide-react';
-import { cn } from '@/utils/formatters';
+import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 
 interface PageHelpDrawerProps {
   title: string;

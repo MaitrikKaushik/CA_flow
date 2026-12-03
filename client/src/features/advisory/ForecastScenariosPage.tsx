@@ -12,6 +12,7 @@ import {
 import { ChartContainer } from '@/components/shared/ChartContainer';
 import { DisclaimerBanner } from '@/components/shared/DisclaimerBanner';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PageHelpDrawer } from '@/components/shared/PageHelpDrawer';
 import { Tabs } from '@/components/ui/Tabs';
 import { useAppState } from '@/context/AppStateContext';
 import { formatChartTickINR, formatINR } from '@/utils/formatters';
@@ -61,9 +62,25 @@ export function ForecastScenariosPage() {
         badge="Module C — Advisory"
       />
 
+      <PageHelpDrawer
+        title="90-Day Liquidity Projections & Scenarios"
+        purpose="Simulates 90-day cash positions under Base, Optimistic, and Conservative operating assumptions with interactive recovery sliders."
+        metrics={[
+          { name: 'Base Scenario', desc: 'Historical trend trajectory without operational changes.' },
+          { name: 'Optimistic Scenario', desc: 'Accelerated receivables collection and freight expense savings.' },
+          { name: 'Conservative Scenario', desc: 'Further payment delays and adverse cash contraction.' },
+        ]}
+        steps={[
+          'Select scenario tab (Optimistic, Base, Conservative).',
+          'Use interactive sliders to model overdue receivables recovery percentage and freight cost reductions.',
+          'Inspect projected cash reserve lines across Month 1, Month 2, and Month 3.',
+        ]}
+        limitations="Mathematical forward projection for advisory planning; does not guarantee future cash availability."
+      />
+
       <DisclaimerBanner
-        variant="demo"
-        message="Illustrative Demo Projections: Forecasts below are forward-looking demo simulations based on historical averages and slider assumptions, not audited financial guarantees."
+        variant="regulatory"
+        message="Scenario Projections: Forecasts below simulate 90-day cash flow based on historical run rates and user-adjusted collection and cost-control assumptions."
       />
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
@@ -146,7 +163,7 @@ export function ForecastScenariosPage() {
         <div className="xl:col-span-8 min-w-0">
           <ChartContainer
             title="90-Day Cash Flow Scenario Comparison (Dec 2026 – Feb 2027)"
-            subtitle="Illustrative demo projections across Base, Optimistic, and Conservative cases"
+            subtitle="Model projections across Base, Optimistic, and Conservative cases"
             heightClass="h-[360px]"
           >
             <ResponsiveContainer width="100%" height="100%">

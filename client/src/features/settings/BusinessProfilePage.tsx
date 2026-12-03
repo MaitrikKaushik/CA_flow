@@ -45,7 +45,7 @@ export function BusinessProfilePage() {
     <div className="space-y-6">
       <PageHeader
         title="Business Profile"
-        description="Entity registration details, tax identifiers, fiscal configuration, and demo workspace controls"
+        description="Entity registration details, tax identifiers, fiscal configuration, and access controls"
         badge="Settings"
         actions={
           <Button
@@ -53,12 +53,12 @@ export function BusinessProfilePage() {
             leftIcon={<RotateCcw className="h-4 w-4" />}
             onClick={resetDemoState}
           >
-            Reset Demo State
+            Reset Workspace
           </Button>
         }
       />
 
-      <DisclaimerBanner variant="demo" />
+      <DisclaimerBanner variant="regulatory" message="Entity Profile: Updates business metadata and tax identification attributes for the active workspace." />
 
       <form
         onSubmit={handleSave}
@@ -102,7 +102,7 @@ export function BusinessProfilePage() {
               className={inputBaseClasses}
             />
           </FormField>
-          <FormField label="GSTIN (Demo Placeholder)">
+          <FormField label="GSTIN">
             <input
               type="text"
               value={gstin}
@@ -150,14 +150,14 @@ export function BusinessProfilePage() {
         {savedNotice && (
           <div className="flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-[#15803D]">
             <CheckCircle2 className="h-4 w-4" />
-            <span>Demo business profile updated in local state.</span>
+            <span>Business profile updated successfully.</span>
           </div>
         )}
 
         <div className="flex items-center justify-between pt-2 border-t border-slate-100">
           <span className="text-xs text-[#64748B]">
             {persona.canManageSettings
-              ? 'Owner role can edit demo entity profile.'
+              ? 'Owner role has administrative privileges to update entity profile.'
               : 'Switch to Owner role in the top bar to edit business settings.'}
           </span>
           <Button type="submit" variant="primary" disabled={!persona.canManageSettings}>

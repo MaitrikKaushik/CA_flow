@@ -30,18 +30,21 @@ export function Sidebar() {
     const collapsed = isMobile ? false : sidebarCollapsed;
 
     return (
-      <div className="flex h-full flex-col bg-[#0F172A] text-slate-200 select-none">
+      <div className="flex h-full flex-col bg-[#17324F] text-slate-200 select-none border-r border-[#12283E]">
         {/* Brand Header */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-800 px-4">
+        <div className="flex h-16 items-center justify-between border-b border-[#1E3F63] px-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#1E40AF] text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#178F86] text-white shadow-xs">
               <Landmark className="h-4 w-4" />
             </div>
             {!collapsed && (
               <div className="min-w-0">
-                <div className="text-sm font-semibold tracking-tight text-white">CAFlow</div>
-                <div className="truncate text-[11px] text-slate-400">
-                  Small business finance platform
+                <div className="text-sm font-semibold tracking-tight text-white flex items-center gap-1.5">
+                  CAFlow
+                  <span className="text-[10px] font-normal uppercase tracking-wider text-[#178F86] bg-[#12746C]/30 px-1.5 py-0.2 rounded">SaaS</span>
+                </div>
+                <div className="truncate text-[11px] text-slate-300">
+                  Financial Management
                 </div>
               </div>
             )}
@@ -99,11 +102,11 @@ export function Sidebar() {
                       title={collapsed ? item.label : undefined}
                       className={({ isActive }) =>
                         cn(
-                          'group relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors',
+                          'group relative flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-all duration-150',
                           collapsed && 'justify-center px-2',
                           isActive
-                            ? 'bg-[#1E40AF] text-white'
-                            : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                            ? 'bg-[#1E3F63] text-white shadow-xs border-l-3 border-[#178F86]'
+                            : 'text-slate-300 hover:bg-[#1E3F63]/50 hover:text-white'
                         )
                       }
                     >
@@ -174,14 +177,14 @@ export function Sidebar() {
 
           {!collapsed ? (
             <div className="rounded-md bg-slate-800/60 px-2.5 py-2">
-              <div className="text-[11px] font-medium text-slate-200">Demo Environment</div>
+              <div className="text-[11px] font-medium text-slate-200">Financial Platform</div>
               <div className="text-[10px] text-slate-400">
-                Deterministic local mock state · INR
+                INR (₹) · Double-Entry Ledger
               </div>
             </div>
           ) : (
             <div className="flex justify-center">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" title="Demo Workspace Active" />
+              <span className="h-2 w-2 rounded-full bg-emerald-400" title="CAFlow Workspace Active" />
             </div>
           )}
         </div>

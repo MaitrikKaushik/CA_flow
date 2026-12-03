@@ -16,16 +16,16 @@ export function RiskAlert({ finding }: RiskAlertProps) {
   return (
     <div
       className={cn(
-        'rounded-lg border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between gap-3 border-l-4',
-        isCritical ? 'border-l-[#DC2626]' : 'border-l-[#D97706]'
+        'rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-[0_1px_3px_rgba(23,50,79,0.03)] flex flex-col justify-between gap-3 border-l-4 hover:border-slate-300 transition-all',
+        isCritical ? 'border-l-[#DC2626]' : 'border-l-[#D6A84B]'
       )}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5 min-w-0">
           <div
             className={cn(
-              'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md',
-              isCritical ? 'bg-red-50 text-[#DC2626]' : 'bg-amber-50 text-[#D97706]'
+              'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg',
+              isCritical ? 'bg-red-50 text-[#DC2626]' : 'bg-[#FBF6EB] text-[#D6A84B]'
             )}
           >
             <Icon className="h-4 w-4" />
@@ -56,9 +56,9 @@ export function RiskAlert({ finding }: RiskAlertProps) {
         </span>
         <Link
           to={finding.targetRoute}
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#1E40AF] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#17324F] hover:text-[#178F86] hover:underline"
         >
-          <span>Investigate</span>
+          <span>Take Action</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
